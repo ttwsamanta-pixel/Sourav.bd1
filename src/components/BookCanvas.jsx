@@ -1,32 +1,60 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import umaPhoto from '../../Uma.jpeg'
 import { GiCrossMark } from 'react-icons/gi'
 
-const BookCanvas = ({ active, setActive }) => {
+const memoryPhotos = Object.entries(import.meta.glob('../../Memories/**/*.{jpg,jpeg,png,webp}', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+})).sort(([first], [second]) => first.localeCompare(second, undefined, { numeric: true }))
 
-    const dropdownRef = useRef(null)
-    const handleClickOutside = (event) => {
-        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-            setActive(true)
-        }
-    }
+const captions = [
+    'I always end up smiling when I go through our photos.',
+    'Some of my favourite days are the ones I spent with you.',
+    'I wish I could step back into these pictures for a minute.',
+    'I’m so glad we kept these little pieces of our days.',
+    'Being beside you always feels like being home.',
+    'There’s so much I love about this little life with you.',
+    'I could look through these a hundred times and still smile.',
+    'I love seeing all the different versions of us together.',
+    'If I could do it all again, I’d still reach for your hand.',
+    'These are the photos I’ll want to show you when we’re old.',
+    'My favourite part of every picture is that it’s you.',
+    'Here’s to more days we’ll want to take pictures of.',
+]
+const photosPerPage = 3
+const lastPage = Math.ceil(memoryPhotos.length / photosPerPage)
+
+const BookCanvas = ({ onClose }) => {
+    const dialogRef = useRef(null)
+    const nextRef = useRef(null)
+    const [page, setPage] = useState(-1)
+
     useEffect(() => {
-        document.addEventListener("mousedown", handleClickOutside)
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside)
-        }
+        const dialog = dialogRef.current
+        dialog.showModal()
+        return () => dialog.close()
     }, [])
 
+    const openCover = () => {
+        setPage(0)
+        requestAnimationFrame(() => nextRef.current?.focus())
+    }
 
     return (
-        <div className={`boxMail ${active ? 'hidden opacity-0 pointer-events-none' : 'opacity-100 visible'}`}>
+        <dialog ref={dialogRef} className="boxMail" aria-label="Birthday memory book"
+            onCancel={onClose} onClick={(event) => {
+                if (event.target === event.currentTarget) onClose()
+            }}>
 
-            <div onClick={() => setActive(!active)} className="crossAll">
-                <GiCrossMark className="text-white" />
-            </div>
+            <button type="button" onClick={onClose} className="crossAll" aria-label="Close birthday book">
+                <GiCrossMark aria-hidden="true" className="text-white" />
+            </button>
 
-            <div ref={dropdownRef} className={`boxMail-container duration-500 -translate-y-1/2 ${active ? 'top-0' : ' top-1/2'}`}>
-                <div className="card1">
+            <div className={`boxMail-container ${page >= 0 ? 'book-open' : ''}`}>
+                <div className="card1" aria-hidden={page >= 0}>
+                    {page < 0 && <button className="book-cover-button" type="button" autoFocus
+                        aria-label="Open birthday book" onClick={openCover} />}
                     <div className="cover-text-wrapper">
                         <h4 className="username">
                             My Dear Puchu🩷<span className="underline"></span>
@@ -60,8 +88,8 @@ const BookCanvas = ({ active, setActive }) => {
                     </svg>
                 </div>
 
-                <div className="card2">
-                    <div className="card2-content">
+                <div className="card2" inert={page < 0}>
+                    {page <= 0 ? <div className="card2-content">
                         <h3 className="card2-recipient">
                             To My Love
                         </h3>
@@ -92,10 +120,27 @@ const BookCanvas = ({ active, setActive }) => {
                         <p className="signature">
                             Always yours, Sourav
                         </p>
-                    </div>
+                    </div> : <section className="memory-page" key={page} aria-label={`Memory page ${page}`}>
+                        <h3>Our Memories</h3>
+                        <div className="memory-photos">
+                            {memoryPhotos.slice((page - 1) * photosPerPage, page * photosPerPage).map(([path, src], index) => (
+                                <figure key={path}>
+                                    <img src={src} alt={`Photo ${(page - 1) * photosPerPage + index + 1} from our memories`} />
+                                </figure>
+                            ))}
+                        </div>
+                        <p>{captions[(page - 1) % captions.length]}</p>
+                    </section>}
+                    {page >= 0 && lastPage > 0 && <nav className="book-pagination" aria-label="Turn book pages">
+                        <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button>
+                        <span aria-live="polite">{page + 1} / {lastPage + 1}</span>
+                        <button ref={nextRef} type="button" disabled={page === lastPage} onClick={() => setPage(page + 1)}>
+                            {page === 0 ? 'Our memories' : 'Next'}
+                        </button>
+                    </nav>}
                 </div>
             </div>
-        </div>
+        </dialog>
     )
 }
 

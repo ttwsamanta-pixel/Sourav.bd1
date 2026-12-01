@@ -61,14 +61,17 @@ const SmallLetter = () => {
                 className={`small-rajib-letter ${letterStateClass}`}
                 ref={letterRef} // Attach the ref here
             >
-                <div
+                <button
+                    type="button"
                     className="small-rajib-envelope"
+                    aria-label="Open birthday envelope"
+                    aria-expanded={isOpen}
                     onClick={handleToggleLetter} // Attach the toggle handler
                 >
-                    <div className="small-rajib-envelope-flap"></div>
-                    <div className="small-rajib-envelope-paper"></div>
-                    <div className="small-rajib-envelope-detail"></div>
-                </div>
+                    <span className="small-rajib-envelope-flap"></span>
+                    <span className="small-rajib-envelope-paper"></span>
+                    <span className="small-rajib-envelope-detail"></span>
+                </button>
 
                 <div className="small-rajib-paper">
     <div className="small-rajib-paper-content">

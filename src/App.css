@@ -131,6 +131,8 @@ body {
 }
 
 .left .btn {
+    position: relative;
+    z-index: 2;
     transform: scale(0);
     animation: scaleCricle 2s 16s forwards ease-in-out;
 }
@@ -1043,6 +1045,11 @@ body {
     #FromRexon {
         margin-top: 10px;
         width: 200px;
+    }
+
+    #btn__letter,
+    #FromRexon {
+        min-height: 44px;
     }
 }
 

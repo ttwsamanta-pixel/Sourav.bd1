@@ -1,15 +1,22 @@
 .boxMail {
     position: fixed;
+    inset: 0;
+    margin: 0;
+    max-width: none;
+    max-height: none;
     background: rgb(0, 0, 0, 0.8);
     backdrop-filter: blur(10px);
     width: 100%;
     height: 100%;
-    top: 0;
-    display: flex;
+    overflow: hidden;
     justify-content: center;
     align-items: center;
     transition: all 0.5s;
     z-index: 100000000;
+}
+
+.boxMail[open] {
+    display: flex;
 }
 
 .boxMail .crossAll {
@@ -24,23 +31,27 @@
 }
 
 .boxMail .boxMail-container {
-    position: absolute;
-    width: 750px;
-    height: 500px;
-    display: flex;
-    margin: 0;
-    transform: scale(0.9);
-    -webkit-perspective: 2000px;
+    position: relative;
+    width: min(100% - 2.5rem, 390px);
+    height: min(540px, 100dvh - 6.5rem);
     perspective: 2000px;
 }
 
-.boxMail .boxMail-container:hover {
-    transform: rotate(-5deg);
-    filter: drop-shadow(0 0 10px #FF7882);
+.book-cover-button {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    z-index: 4;
 }
 
-.boxMail .boxMail-container:hover .card1 {
-    transform: translate(-187px, -250px) rotateY(-140deg);
+.book-cover-button:focus-visible {
+    outline: 3px solid #5a0030;
+    outline-offset: -6px;
+}
+
+.boxMail .book-open .card1 {
+    transform: translate(-50%, -50%) rotateY(-155deg);
+    pointer-events: none;
 }
 
 .boxMail .boxMail-container .card1,
@@ -60,7 +71,6 @@
 
 .boxMail .boxMail-container .card1 {
     position: absolute;
-    width: 50%;
     height: 100%;
     background: linear-gradient(135deg, #ff80b5 0%, #ffb3d1 50%, #ffe0ec 100%);
     color: #5a0030;
@@ -217,7 +227,7 @@
 }
 
 /* Hover effect: make the decorations slightly fade when the book is open/hovered */
-.boxMail .boxMail-container:hover .card1 .deco-shape {
+.boxMail .book-open .card1 .deco-shape {
     opacity: 0.5;
 }
 
@@ -311,8 +321,8 @@
 
 /* --- Card 2: The Outer Page Wrapper (Clean background/page texture) --- */
 .boxMail .boxMail-container .card2 {
-    position: relative;
-    width: 50%;
+    display: flex;
+    flex-direction: column;
     height: 100%;
     /* Switched to a soft off-white for a premium paper look */
     background-color: #f7f7f7;
@@ -327,7 +337,8 @@
 /* --- The Inner Pink Box (The lifted note/content) --- */
 .boxMail .boxMail-container .card2 .card2-content {
     width: 100%;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     position: relative;
     background: linear-gradient(160deg, #e91e8c 0%, #c2185b 50%, #880e4f 100%);
     transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
@@ -342,14 +353,6 @@
 }
 
 /* Hover effect on the inner Pink Box to float it */
-.boxMail .boxMail-container:hover .card2-content {
-    /* Slightly less movement but higher shadow lift */
-    transform: translate(12px, 12px);
-    /* Deep, soft shadow for a clear floating effect */
-    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.4),
-        -2px -2px 8px rgba(255, 255, 255, 0.1);
-}
-
 /* --- H3: The small heading (e.g., "To You!") --- */
 .boxMail .boxMail-container .card2 h3 {
     font-family: 'Dancing Script', cursive;
@@ -465,26 +468,6 @@
 
 
 @media screen and (max-width: 658px) {
-    .boxMail .boxMail-container {
-        position: absolute;
-        width: 650px;
-        height: 500px;
-        display: flex;
-        margin: 0;
-        transform: scale(0.9);
-        -webkit-perspective: 2000px;
-        perspective: 2000px;
-    }
-
-    .boxMail .boxMail-container:hover {
-        transform: rotate(-5deg);
-        filter: drop-shadow(0 0 10px #FF7882);
-    }
-
-    .boxMail .boxMail-container:hover .card1 {
-        transform: translate(-160px, -250px) rotateY(-140deg);
-    }
-
     .boxMail .boxMail-container .card2 h3 {
         font-family: 'Dancing Script', cursive;
         font-size: 28px;
@@ -505,4 +488,92 @@
         font-size: 20px;
     }
 
+}
+
+.memory-page {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    background: #fff0f5;
+    color: #5a0030;
+    text-align: center;
+    animation: memory-page-turn 350ms ease-out;
+}
+
+@keyframes memory-page-turn {
+    from { opacity: 0; transform: rotateY(-14deg); }
+    to { opacity: 1; transform: rotateY(0); }
+}
+
+.memory-photos {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+    min-height: 0;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.memory-photos figure {
+    width: calc(50% - 0.4rem);
+    height: calc(50% - 0.3rem);
+    padding: 0.3rem;
+    border: 1px solid #f4a0c8;
+    border-radius: 0.4rem;
+    background: white;
+    box-shadow: 0 2px 5px #5a003025;
+}
+
+.memory-photos figure:only-child,
+.memory-photos figure:first-child:nth-last-child(2),
+.memory-photos figure:first-child:nth-last-child(2) + figure {
+    height: 100%;
+}
+
+.memory-photos figure:only-child {
+    width: 80%;
+}
+
+.memory-photos img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0.2rem;
+}
+
+.memory-page p {
+    margin-top: 0.65rem;
+    font-family: "Sriracha", cursive;
+    font-size: 0.95rem;
+}
+
+.book-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.3rem 0.55rem;
+    background: #ffe0ec;
+    color: #5a0030;
+    font: 0.85rem "Sriracha", cursive;
+}
+
+.book-pagination button {
+    min-height: 44px;
+    padding: 0 0.65rem;
+    cursor: pointer;
+    border-radius: 0.75rem;
+    background: #ffc2d9;
+}
+
+.book-pagination button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boxMail-container .card1 { transition: none; }
+    .memory-page { animation: none; }
 }
