@@ -76,7 +76,7 @@ const Home = () => {
                                 <span style={{ "--t": "6.2s" }}>a</span>
                                 <span style={{ "--t": "6.4s" }}>y</span>
                             </h1>
-                            <p className="birthday">
+                            <p className="birthday puchu">
                                 {Array.from("Puchu", (letter, index) => (
                                     <span key={index} style={{ "--t": `${6.6 + index * 0.2}s` }}>{letter}</span>
                                 ))}

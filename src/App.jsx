@@ -9,19 +9,52 @@ import LoveLetter from './pages/LoveLetter'
 import Test from './pages/Test'
 import OpeningAnimation from './components/OpeningAnimation'
 
-const App = () => {
-
-  const MyRoute = createBrowserRouter(createRoutesFromElements(
-    <Route>
-      <Route path='/' element={<Layout />}>
-        <Route index element={<Home />}></Route>
-        <Route path='love-Letter' element={<LoveLetter />}></Route>
-        <Route path='test' element={<Test />}></Route>
-      </Route>
+const router = createBrowserRouter(createRoutesFromElements(
+  <Route>
+    <Route path='/' element={<Layout />}>
+      <Route index element={<Home />} />
+      <Route path='love-Letter' element={<LoveLetter />} />
+      <Route path='test' element={<Test />} />
     </Route>
-  ))
+  </Route>
+))
 
+const unlockKey = 'uma-birthday-unlocked'
 
+const App = () => {
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(unlockKey) === 'true')
+  const [error, setError] = useState(false)
+
+  const handleLogin = (event) => {
+    event.preventDefault()
+    const date = new FormData(event.currentTarget).get('birthDate')
+    if (date !== '2026-12-02') {
+      setError(true)
+      return
+    }
+
+    sessionStorage.setItem(unlockKey, 'true')
+    setUnlocked(true)
+  }
+
+  if (unlocked) return <BirthdaySurprise />
+
+  return (
+    <main className="birthday-login">
+      <form className="birthday-login__form" onSubmit={handleLogin}>
+        <h1>Happy Birthday Dear 🩷</h1>
+        <label htmlFor="birthDate">Enter your date of birth to open your surprise</label>
+        <input id="birthDate" name="birthDate" type="date" required
+          aria-invalid={error} aria-describedby={error ? 'birthDate-error' : undefined}
+          onChange={() => setError(false)} />
+        {error && <p id="birthDate-error" role="alert">That date doesn’t match. Please try again.</p>}
+        <button type="submit">Log in</button>
+      </form>
+    </main>
+  )
+}
+
+const BirthdaySurprise = () => {
   // ------------------Cake loader 
   const [loading, setLoading] = useState(true);
   const [showContent, setShowContent] = useState(false);
@@ -46,7 +79,7 @@ const App = () => {
         loading && <OpeningAnimation animateOut={animateOut}/>
       }
       {
-        showContent && <RouterProvider router={MyRoute} />
+        showContent && <RouterProvider router={router} />
       }
     </>
   )

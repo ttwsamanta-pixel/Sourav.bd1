@@ -34,6 +34,57 @@ body {
     z-index: 1;
 }
 
+.birthday-login {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    color: var(--color-black);
+}
+
+.birthday-login__form {
+    width: min(100%, 26rem);
+    display: grid;
+    gap: 0.85rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    background: var(--color-white);
+    border: 3px solid var(--color-black);
+    border-radius: 1.5rem;
+    font-family: "Sriracha", cursive;
+}
+
+.birthday-login__form h1 {
+    color: var(--color-text-pink);
+    font-family: "Titan One", sans-serif;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    line-height: 1.15;
+    text-align: center;
+    margin-bottom: 0.4rem;
+}
+
+.birthday-login__form input,
+.birthday-login__form button {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border: 2px solid var(--color-black);
+    border-radius: 1rem;
+}
+
+.birthday-login__form input {
+    background: white;
+}
+
+.birthday-login__form button {
+    background: var(--color-text-pink);
+    color: #260016;
+    cursor: pointer;
+}
+
+.birthday-login__form [role="alert"] {
+    color: #a11245;
+}
+
 .flag__birthday {
     display: flex;
     justify-content: space-between;
@@ -211,6 +262,17 @@ body {
     color: var(--color-text-pink);
 }
 
+.title .puchu {
+    font-size: 0.55em;
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+    text-shadow: 2px 2px var(--color-black),
+        -2px 2px var(--color-black),
+        2px -2px var(--color-black),
+        -2px -2px var(--color-black),
+        2px 4px var(--color-black);
+}
+
 .title .hat {
     position: absolute;
     right: 45px;
@@ -274,7 +336,7 @@ body {
         transform: translateY(0px);
         opacity: 1;
         visibility: visible;
-        width: 300px;
+        width: 200px;
         height: 0px;
     }
 
@@ -283,8 +345,8 @@ body {
         transform: translateY(0px);
         opacity: 1;
         visibility: visible;
-        width: 300px;
-        height: 50px;
+        width: 200px;
+        height: 38px;
     }
 }
 
@@ -303,7 +365,14 @@ body {
 }
 
 .date__of__birth span {
-    font-size: 1.2rem;
+    font-size: 0.95rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.date__of__birth svg {
+    width: 18px;
+    height: 18px;
 }
 
 .name span {
@@ -766,6 +835,12 @@ body {
 
 @media screen and (max-width: 658px) {
 
+    #wrapper {
+        height: auto;
+        min-height: 100vh;
+        padding-bottom: 1.75rem;
+    }
+
     .flag__birthday .flag__left {
         transform: rotate(-10deg) translate(-119px, 3px);
     }
@@ -780,9 +855,9 @@ body {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 25px;
+        gap: 16px;
         align-items: center;
-        padding-top: 2rem;
+        padding-top: 1.25rem;
     }
 
     .title {
