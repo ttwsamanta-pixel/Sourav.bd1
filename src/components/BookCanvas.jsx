@@ -29,19 +29,19 @@ const BookCanvas = ({ active, setActive }) => {
                 <div className="card1">
                     <div className="cover-text-wrapper">
                         <h4 className="username">
-                            Dear Trishaa<span className="underline"></span>
+                            My Dear Puchu🩷<span className="underline"></span>
                         </h4>
                         <h3 className="cover-title">
                             Happy Birthday!
                         </h3>
                         <p className="cover-subtitle">
-                            A purr-fect message just for you... 💌
+                            A little birthday love note
                         </p>
                     </div>
 
                     {/* User Image remains the same */}
                     <div className="userImg">
-                        <img src={orihime} alt="Recipient's Photo" />
+                        <img src={orihime} alt="Uma" />
                     </div>
 
                     {/* New Hello Kitty themed decoration */}
@@ -63,16 +63,15 @@ const BookCanvas = ({ active, setActive }) => {
                 <div className="card2">
                     <div className="card2-content">
                         <h3 className="card2-recipient">
-                            To You!
+                            To My Love
                         </h3>
 
                         {/* Swapping back to H2 to match the original CSS targeting */}
                         <div className="card2-message-text italic">
-                            <article style={{ marginBottom: '8px' }}>Happy Birthday, Trishaa ❤️</article>
-                            <article style={{ marginBottom: '10px' }}>From the moment we met, something in my life shifted—like the universe quietly guiding me toward someone meant for me.You brought warmth into the parts of me I didn’t even know were cold, And you expanded my days with a dimension I can only call my own.</article>
-                            <article style={{ marginBottom: '10px' }}>On your birthday, I just want you to know this: I want you with me in every chapter, every storm, every sunshine, every tomorrow. No matter what comes, I’ll be on your side—always. I’ll choose you, protect you, stand with you, and love you in ways that remind you you’re never alone.</article>
-                            <article style={{ marginBottom: '10px' }}>You’re not just another year older today… <br />
-                                you’re the reason my life feels softer, brighter, and endlessly worth living. Happy Birthday.</article>
+                            <article style={{ marginBottom: '8px' }}>Happy birthday, my Puchu! 🩷</article>
+                            <article style={{ marginBottom: '10px' }}>I love our inside jokes, our sleepy goodnights, and how one message from you can make my whole day.</article>
+                            <article style={{ marginBottom: '10px' }}>I want a lifetime of ordinary days with you. Making tea, stealing bites off your plate, and reaching for your hand when we go out.</article>
+                            <article style={{ marginBottom: '10px' }}>I hope this 02 December gives you a thousand reasons to smile. I love you, Uma.</article>
                         </div>
 
                         <div className="card2-decoration"></div> {/* Decoration */}
@@ -91,7 +90,7 @@ const BookCanvas = ({ active, setActive }) => {
                         <div className="confetti-dots"></div>
 
                         <p className="signature">
-                            Your Best Friend, Mico
+                            Always yours, Sourav
                         </p>
                     </div>
                 </div>

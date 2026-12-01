@@ -5,43 +5,43 @@ const LoveLetter = () => {
     const lettersData = [
         {
             id: 1,
-            name: "Mico",
-            msg: "Wish you the happiest birthday",
+            name: "Sourav",
+            msg: "Happy birthday, my Puchu! I hope 02 December is full of cake, hugs, and everything you love.",
         },
         {
             id: 2,
-            name: "Mico",
-            msg: "One picture from you can change my whole day, my whole mood, my whole heartbeat.",
+            name: "Sourav",
+            msg: "I still grin at my phone when your name pops up.",
         },
         {
             id: 3,
-            name: "Mico",
-            msg: "Even through screens and pixels, your laugh reaches me like sunlight through a window—warm, real, and impossible to forget.",
+            name: "Sourav",
+            msg: "Your laugh is my favourite sound. I would tell the same bad joke twice just to hear it again.",
         },
         {
             id: 4,
-            name: "Mico",
-            msg: "Every notification from you feels like a heartbeat whispering, I’m here, and I love you.",
+            name: "Sourav",
+            msg: "If I could be anywhere right now, I would be beside you, holding your hand.",
         },
         {
             id: 5,
-            name: "Mico",
-            msg: "Our messages might travel through wires, but every word you send lands straight in my heart.",
+            name: "Sourav",
+            msg: "I love being yours. Even doing absolutely nothing together feels like a date.",
         },
         {
             id: 6,
-            name: "Mico",
-            msg: "Ever since our we met, my heart knew where it wanted to stay— with you, in every soft moment, every smile, every quiet piece of forever.",
+            name: "Sourav",
+            msg: "I want all the little tomorrows with you, from lazy mornings to sleepy goodnights.",
         },
         {
             id: 7,
-            name: "Mico",
-            msg: " but you turned it into a memory my heart refuses to forget. Since then, every moment with you has felt softer, brighter, and filled with a kind of peace only you bring.",
+            name: "Sourav",
+            msg: "Thank you for letting me be silly, soft, and completely myself with you.",
         },
         {
             id: 8,
-            name: "Mico",
-            msg: "Since our first conversation, you’ve been the quiet spark that changed my world, turning ordinary days into moments that feel beautifully meant to be.",
+            name: "Sourav",
+            msg: "Happy birthday, my love. Today you get the biggest piece of cake. Tomorrow I am stealing a bite.",
         },
     ];
     const [openEnvelope, setOpenEnvelope] = useState(false);
@@ -128,7 +128,7 @@ const LoveLetter = () => {
                     <div className="munna envelope-flap text-black relative">
                         <div className='munna absolute left-1/2 top-[20%] -translate-x-1/2 flex items-center justify-center flex-col md:gap-y-2'>
                             <span className='munna font-sriracha md:text-2xl text-lg'>Envelope Of Love</span>
-                            <span className='munna font-dancingScript md:text-3xl text-xl'>Dear Trishaa</span>
+                            <span className='munna font-dancingScript md:text-3xl text-xl'>My Dear Puchu🩷</span>
                         </div>
                     </div>
                     <div className="munna envelope-folds">
