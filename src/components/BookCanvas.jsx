@@ -36,8 +36,8 @@ const BookCanvas = ({ onClose }) => {
         return () => dialog.close()
     }, [])
 
-    const openCover = () => {
-        setPage(0)
+    const openCover = (firstPage = 0) => {
+        setPage(firstPage)
         requestAnimationFrame(() => nextRef.current?.focus())
     }
 
@@ -53,8 +53,14 @@ const BookCanvas = ({ onClose }) => {
 
             <div className={`boxMail-container ${page >= 0 ? 'book-open' : ''}`}>
                 <div className="card1" aria-hidden={page >= 0}>
-                    {page < 0 && <button className="book-cover-button" type="button" autoFocus
-                        aria-label="Open birthday book" onClick={openCover} />}
+                    {page < 0 && <>
+                        <button className="book-cover-button" type="button" autoFocus onClick={() => openCover()}>
+                            <span>Open birthday note</span>
+                        </button>
+                        {lastPage > 0 && <button className="book-photos-button" type="button" onClick={() => openCover(1)}>
+                            See our photos
+                        </button>}
+                    </>}
                     <div className="cover-text-wrapper">
                         <h4 className="username">
                             My Dear Puchu🩷<span className="underline"></span>
@@ -135,7 +141,7 @@ const BookCanvas = ({ onClose }) => {
                         <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button>
                         <span aria-live="polite">{page + 1} / {lastPage + 1}</span>
                         <button ref={nextRef} type="button" disabled={page === lastPage} onClick={() => setPage(page + 1)}>
-                            {page === 0 ? 'Our memories' : 'Next'}
+                            {page === 0 ? 'See our photos' : 'Next'}
                         </button>
                     </nav>}
                 </div>

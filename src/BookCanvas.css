@@ -44,6 +44,40 @@
     z-index: 4;
 }
 
+.book-cover-button span,
+.book-photos-button {
+    position: absolute;
+    bottom: 1rem;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #5a0030;
+    border-radius: 0.8rem;
+    font: clamp(0.75rem, 3vw, 0.95rem) "Sriracha", cursive;
+}
+
+.book-cover-button span {
+    left: 50%;
+    translate: -50% 0;
+    background: #5a0030;
+    color: #fff0f5;
+    white-space: nowrap;
+}
+
+.card1:has(.book-photos-button) .book-cover-button span {
+    left: 0.75rem;
+    translate: none;
+}
+
+.book-photos-button {
+    right: 0.75rem;
+    z-index: 5;
+    background: #fff0f5;
+    color: #5a0030;
+    cursor: pointer;
+}
+
 .book-cover-button:focus-visible {
     outline: 3px solid #5a0030;
     outline-offset: -6px;
@@ -51,6 +85,7 @@
 
 .boxMail .book-open .card1 {
     transform: translate(-50%, -50%) rotateY(-155deg);
+    opacity: 0;
     pointer-events: none;
 }
 
@@ -78,6 +113,7 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    padding: 0.75rem 0.75rem 4.25rem;
     overflow: hidden;
     border-right: 2px solid rgba(255, 255, 255, 0.8);
     box-shadow: 5px 0 15px rgba(233, 30, 140, 0.2);
@@ -88,7 +124,7 @@
     transform-style: preserve-3d;
     transform-origin: left;
     /* Maintained transition for a high-quality flip */
-    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 650ms ease-in-out, opacity 350ms 180ms ease-out;
 }
 
 /* --- Profile Image (UserImg) - Border changed to a soft pink --- */
@@ -468,6 +504,10 @@
 
 
 @media screen and (max-width: 658px) {
+    .boxMail .boxMail-container .card1 .cover-title {
+        font-size: clamp(2rem, 12vw, 3.75rem);
+    }
+
     .boxMail .boxMail-container .card2 h3 {
         font-family: 'Dancing Script', cursive;
         font-size: 28px;
