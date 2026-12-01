@@ -85,6 +85,21 @@ body {
     color: #a11245;
 }
 
+.birthday-music-toggle {
+    position: fixed;
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 20;
+    min-height: 44px;
+    padding: 0.35rem 0.75rem;
+    border: 2px solid var(--color-black);
+    border-radius: 50px;
+    background: var(--color-white);
+    color: var(--color-black);
+    font: 0.875rem "Sriracha", cursive;
+    cursor: pointer;
+}
+
 .flag__birthday {
     display: flex;
     justify-content: space-between;

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './App.css'
 import './LoveLetter.css'
 import './BookCanvas.css'
@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import LoveLetter from './pages/LoveLetter'
 import Test from './pages/Test'
 import OpeningAnimation from './components/OpeningAnimation'
+import birthdayMusic from '../Memories/CHAHE DUKH ho CHAHE SUKH ho D.mp3'
 
 const router = createBrowserRouter(createRoutesFromElements(
   <Route>
@@ -25,6 +26,12 @@ const unlockKey = 'uma-birthday-unlocked'
 const App = () => {
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(unlockKey) === birthday)
   const [error, setError] = useState(false)
+  const [musicPlaying, setMusicPlaying] = useState(false)
+  const musicRef = useRef(null)
+
+  const playMusic = () => {
+    musicRef.current.play().catch(() => setMusicPlaying(false))
+  }
 
   const handleLogin = (event) => {
     event.preventDefault()
@@ -35,23 +42,37 @@ const App = () => {
     }
 
     sessionStorage.setItem(unlockKey, birthday)
+    playMusic()
     setUnlocked(true)
   }
 
-  if (unlocked) return <BirthdaySurprise />
-
   return (
-    <main className="birthday-login">
-      <form className="birthday-login__form" onSubmit={handleLogin}>
-        <h1>Happy Birthday Dear 🩷</h1>
-        <label htmlFor="birthDate">Enter your date of birth to open your surprise</label>
-        <input id="birthDate" name="birthDate" type="date" required
-          aria-invalid={error} aria-describedby={error ? 'birthDate-error' : undefined}
-          onChange={() => setError(false)} />
-        {error && <p id="birthDate-error" role="alert">That date doesn’t match. Please try again.</p>}
-        <button type="submit">Log in</button>
-      </form>
-    </main>
+    <>
+      <audio ref={musicRef} src={birthdayMusic} preload="none"
+        onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)}
+        onEnded={() => setMusicPlaying(false)} />
+      {unlocked ? (
+        <>
+          <BirthdaySurprise />
+          <button type="button" className="birthday-music-toggle"
+            onClick={() => musicPlaying ? musicRef.current.pause() : playMusic()}>
+            {musicPlaying ? 'Pause music' : 'Play music'}
+          </button>
+        </>
+      ) : (
+        <main className="birthday-login">
+          <form className="birthday-login__form" onSubmit={handleLogin}>
+            <h1>Happy Birthday Dear 🩷</h1>
+            <label htmlFor="birthDate">Enter your date of birth to open your surprise</label>
+            <input id="birthDate" name="birthDate" type="date" required
+              aria-invalid={error} aria-describedby={error ? 'birthDate-error' : undefined}
+              onChange={() => setError(false)} />
+            {error && <p id="birthDate-error" role="alert">That date doesn’t match. Please try again.</p>}
+            <button type="submit">Log in</button>
+          </form>
+        </main>
+      )}
+    </>
   )
 }
 
