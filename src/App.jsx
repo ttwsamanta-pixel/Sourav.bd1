@@ -19,21 +19,22 @@ const router = createBrowserRouter(createRoutesFromElements(
   </Route>
 ))
 
+const birthday = '2001-12-02'
 const unlockKey = 'uma-birthday-unlocked'
 
 const App = () => {
-  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(unlockKey) === 'true')
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(unlockKey) === birthday)
   const [error, setError] = useState(false)
 
   const handleLogin = (event) => {
     event.preventDefault()
     const date = new FormData(event.currentTarget).get('birthDate')
-    if (date !== '2026-12-02') {
+    if (date !== birthday) {
       setError(true)
       return
     }
 
-    sessionStorage.setItem(unlockKey, 'true')
+    sessionStorage.setItem(unlockKey, birthday)
     setUnlocked(true)
   }
 
