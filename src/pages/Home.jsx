@@ -9,7 +9,7 @@ import smileIcon from '../assets/smiley_icon.png'
 import { Link } from "react-router";
 import BookCanvas from "../components/BookCanvas";
 import SmallLetter from "../components/SmallLetter";
-import orihime from "../assets/orihime.jpg";
+import umaPhoto from "../../Uma.jpeg";
 
 const Home = () => {
     // ------------------- Hooks 
@@ -76,6 +76,11 @@ const Home = () => {
                                 <span style={{ "--t": "6.2s" }}>a</span>
                                 <span style={{ "--t": "6.4s" }}>y</span>
                             </h1>
+                            <p className="birthday">
+                                {Array.from("Puchu", (letter, index) => (
+                                    <span key={index} style={{ "--t": `${6.6 + index * 0.2}s` }}>{letter}</span>
+                                ))}
+                            </p>
                             <div className="hat">
                                 <img src={hat} alt="" width="130" />
                             </div>
@@ -115,7 +120,7 @@ const Home = () => {
                     <div className="right">
                         <div className="box__account">
                             <div className="image">
-                                <img src={orihime} alt="Uma" />
+                                <img src={umaPhoto} alt="Uma" width="1200" height="1599" />
                             </div>
                             <div className="name">
                                 <i className="fa-solid fa-heart"></i>

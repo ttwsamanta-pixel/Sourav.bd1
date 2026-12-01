@@ -43,7 +43,7 @@ The app will start locally (typically at `http://localhost:5173`).
 
 1. **Names & Date:** Update names and birth date in `src/pages/Home.jsx`, `src/pages/LoveLetter.jsx`, `src/components/OpeningAnimation.jsx`, and `src/components/BookCanvas.jsx`.
 2. **Messages:** Customize the messages in `lettersData` inside `src/pages/LoveLetter.jsx` and `src/components/BookCanvas.jsx`.
-3. **Photos:** Replace `src/assets/orihime.jpg` with your recipient's photo.
+3. **Photos:** Replace `Uma.jpeg` in the project root to update the homepage and birthday card portrait.
 
 ---
 

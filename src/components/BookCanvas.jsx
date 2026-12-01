@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import orihime from '../assets/orihime.jpg'
+import umaPhoto from '../../Uma.jpeg'
 import { GiCrossMark } from 'react-icons/gi'
 
 const BookCanvas = ({ active, setActive }) => {
@@ -41,7 +41,7 @@ const BookCanvas = ({ active, setActive }) => {
 
                     {/* User Image remains the same */}
                     <div className="userImg">
-                        <img src={orihime} alt="Uma" />
+                        <img src={umaPhoto} alt="Uma" width="1200" height="1599" />
                     </div>
 
                     {/* New Hello Kitty themed decoration */}
